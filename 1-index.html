@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#7b2d8e">
+<title>Smello | منيو الطلبات</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#fbf4fa;color:#2b1030;padding-bottom:90px}
+header{background:linear-gradient(135deg,#7b2d8e,#e0559c);color:#fff;text-align:center;padding:22px 12px 14px}
+header h1{margin:0;font-size:30px;letter-spacing:1px}header p{margin:4px 0 0;opacity:.9;font-size:14px}
+.bar{position:sticky;top:0;z-index:5;background:#fbf4fa;padding:8px 8px 4px;box-shadow:0 2px 6px #0001}
+#q{width:100%;padding:11px 14px;border:1px solid #e3c7e8;border-radius:12px;font-size:15px;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 2px}
+.chip{flex:none;padding:8px 14px;border-radius:20px;background:#fff;border:1px solid #e3c7e8;font-size:14px;color:#7b2d8e}
+.chip.on{background:#7b2d8e;color:#fff;border-color:#7b2d8e}
+h2{margin:18px 12px 8px;font-size:19px;color:#7b2d8e}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 10px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px #7b2d8e18;display:flex;flex-direction:column}
+.img{height:110px;display:flex;align-items:center;justify-content:center;font-size:48px;background:linear-gradient(135deg,#f6d6ee,#e8c9f5)}
+.img img{width:100%;height:100%;object-fit:cover}
+.info{padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-weight:700;font-size:14px}.desc{font-size:12px;color:#7a6580}
+select{width:100%;padding:7px;border:1px solid #e3c7e8;border-radius:8px;background:#fff;font-size:13px}
+.price{color:#e0559c;font-weight:700;font-size:15px}
+.add{margin-top:auto;border:0;background:#7b2d8e;color:#fff;padding:9px;border-radius:10px;font-size:14px}
+.empty{padding:20px;text-align:center;color:#999}
+#fab{position:fixed;bottom:14px;left:14px;right:14px;background:#25a244;color:#fff;border:0;border-radius:16px;padding:15px;font-size:16px;display:none;justify-content:space-between;z-index:9;box-shadow:0 4px 14px #0004}
+#sheet{position:fixed;inset:0;background:#0007;z-index:20;display:none}
+#panel{position:absolute;bottom:0;left:0;right:0;max-height:92%;overflow:auto;background:#fff;border-radius:20px 20px 0 0;padding:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #f0e1f2;font-size:14px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid #7b2d8e;background:#fff;color:#7b2d8e;font-size:18px}
+.qty span{display:inline-block;min-width:26px;text-align:center}
+input.f,textarea.f{width:100%;padding:11px;margin-top:8px;border:1px solid #e3c7e8;border-radius:10px;font-size:15px;font-family:inherit}
+.send{width:100%;margin-top:12px;border:0;background:#25a244;color:#fff;padding:14px;border-radius:14px;font-size:17px}
+.close{float:left;border:0;background:#f3e6f5;border-radius:50%;width:34px;height:34px;font-size:18px}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:17px;padding:12px 0}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 12px}
+.tile{border:0;border-radius:20px;padding:26px 8px;background:linear-gradient(135deg,#7b2d8e,#e0559c);color:#fff;font-size:18px;font-weight:700;font-family:inherit;box-shadow:0 4px 12px #7b2d8e40;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tile .ic{font-size:44px}.tile small{font-weight:400;font-size:12px;opacity:.9}
+.tile:active{transform:scale(.97)}
+.back{border:0;background:#7b2d8e;color:#fff;border-radius:12px;padding:9px 14px;font-size:14px;margin:8px 10px 0;font-family:inherit}
+.note{font-size:11px;color:#999;text-align:center;margin:18px}
+</style></head><body>
+<header><h1>Smello</h1><p>اختار منتجاتك واطلب على واتساب</p></header>
+<div class="bar"><input id="q" placeholder="🔍 ابحث عن منتج"><div id="backwrap"></div></div>
+<div id="list"></div>
+<p class="note">الأسعار والمنتجات تجريبية الآن</p>
+<button id="fab" onclick="openCart()"><span id="fc">🛒 السلة (0)</span><span id="ft">0 ج</span></button>
+<div id="sheet" onclick="if(event.target===this)closeCart()"><div id="panel"></div></div>
+<script>
+// ===== إعدادات: غيّر الرقم والمنتجات من هنا =====
+const WA="20101306690"; // رقم استقبال الطلبات (بدون +) - للتأكيد
+const CATS=["معطرات الجو","بادي اسبلاش","مخمرية لمسة حرير","مسك","بخور","هاند كريم","بادي لوشن","برفيوم أويل"];
+const ICON={"معطرات الجو":"🌸","بادي اسبلاش":"💦","مخمرية لمسة حرير":"🧴","مسك":"🤍","بخور":"🪔","هاند كريم":"🤲","بادي لوشن":"🧼","برفيوم أويل":"🫧"};
+const S=[["125 مل",135],["220 مل",210]];
+// img: ضع رابط صورة المنتج هنا لاحقاً. الأسعار عدا الاسبلاش مؤقتة.
+const P=[
+{c:"بادي اسبلاش",n:"Bubble Candy",d:"سبلاش برائحة الحلوى",s:S},
+{c:"بادي اسبلاش",n:"Strawberry Velvet",d:"فراولة ناعمة",s:S},
+{c:"بادي اسبلاش",n:"Golden Night Mix",d:"مع شيمر أو بدون",s:S},
+{c:"بادي اسبلاش",n:"Just Pink",d:"رائحة وردية منعشة",s:S},
+{c:"مخمرية لمسة حرير",n:"Idol Musk",d:"مخمرية بلمسة حرير",s:[["علبة",120]]},
+{c:"مخمرية لمسة حرير",n:"Pink Glow",d:"مخمرية بلمسة حرير",s:[["علبة",120]]},
+{c:"معطرات الجو",n:"Calm Wave",d:"معطر جو للبيت",s:[["250 مل",100]]},
+{c:"معطرات الجو",n:"Oud Bouquet",d:"معطر جو عودي",s:[["250 مل",100]]},
+{c:"مسك",n:"مسك أبيض",d:"مسك ناعم",s:[["10 مل",80]]},
+{c:"بخور",n:"بخور عود",d:"بخور فاخر",s:[["علبة",90]]},
+{c:"هاند كريم",n:"هاند كريم فانيليا",d:"ترطيب لليدين",s:[["50 مل",60]]},
+{c:"بادي لوشن",n:"بادي لوشن ورد",d:"ترطيب للجسم",s:[["200 مل",110]]},
+{c:"برفيوم أويل",n:"برفيوم أويل عود",d:"زيت عطري مركز",s:[["12 مل",95]]},
+];
+// ================================================
+let cat="",cart=JSON.parse(localStorage.getItem("smello_cart")||"[]");
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("smello_cart",JSON.stringify(cart));upd()}
+function go(c){cat=c;$("q").value="";render();window.scrollTo(0,0)}
+function chips(){}
+function render(){const q=$("q").value.trim().toLowerCase();let h="";
+$("backwrap").innerHTML=(cat||q)?`<button class="back" onclick="go('')">→ كل الأقسام</button>`:"";
+if(!cat&&!q){$("list").innerHTML=`<div class="tiles">`+CATS.map(c=>`<button class="tile" onclick="go('${c}')"><span class="ic">${ICON[c]}</span>${c}<small>${P.filter(p=>p.c==c).length} منتج</small></button>`).join("")+`</div>`;return}
+for(const c of CATS){if(cat&&cat!=c)continue;
+if(q&&!P.some(p=>p.c==c&&(p.n+p.d).toLowerCase().includes(q)))continue;
+const it=P.map((p,i)=>[p,i]).filter(([p])=>p.c==c&&(p.n+p.d).toLowerCase().includes(q));
+h+=`<h2>${ICON[c]} ${c}</h2>`;
+if(!it.length){h+=`<div class="empty">قريباً</div>`;continue}
+h+=`<div class="grid">`+it.map(([p,i])=>`<div class="card"><div class="img">${p.img?`<img src="${p.img}">`:ICON[c]}</div><div class="info"><div class="name">${p.n}</div><div class="desc">${p.d}</div>
+${p.s.length>1?`<select id="s${i}" onchange="pr(${i})">${p.s.map((x,j)=>`<option value="${j}">${x[0]}</option>`).join("")}</select>`:`<div class="desc">${p.s[0][0]}</div>`}
+<div class="price" id="p${i}">${p.s[0][1]} ج</div><button class="add" onclick="add(${i})">+ أضف للسلة</button></div></div>`).join("")+`</div>`}
+$("list").innerHTML=h}
+function pr(i){const j=$("s"+i).value;$("p"+i).textContent=P[i].s[j][1]+" ج"}
+function add(i){const j=$("s"+i)?+$("s"+i).value:0,k=P[i].n+"|"+P[i].s[j][0];
+const e=cart.find(x=>x.k==k);if(e)e.q++;else cart.push({k,n:P[i].n,s:P[i].s[j][0],p:P[i].s[j][1],q:1});save();
+if(navigator.vibrate)navigator.vibrate(30)}
+const tot=()=>cart.reduce((a,x)=>a+x.p*x.q,0),cnt=()=>cart.reduce((a,x)=>a+x.q,0);
+function upd(){$("fab").style.display=cnt()?"flex":"none";$("fc").textContent="🛒 السلة ("+cnt()+")";$("ft").textContent=tot()+" ج";if($("sheet").style.display=="block")cartUI()}
+function openCart(){$("sheet").style.display="block";cartUI()}
+function closeCart(){$("sheet").style.display="none"}
+function ch(k,d){const e=cart.find(x=>x.k==k);e.q+=d;if(e.q<=0)cart=cart.filter(x=>x!=e);save();if(!cart.length)closeCart()}
+function cartUI(){const v=id=>($(id)||{}).value||"";const a=[v("nm"),v("ph"),v("ad"),v("nt")];
+$("panel").innerHTML=`<button class="close" onclick="closeCart()">✕</button><h2 style="margin:0 0 6px">🛒 طلبك</h2>`+
+cart.map(x=>`<div class="row"><div>${x.n}<br><small style="color:#888">${x.s} · ${x.p} ج</small></div><div class="qty"><button onclick="ch('${x.k}',-1)">−</button><span>${x.q}</span><button onclick="ch('${x.k}',1)">+</button></div></div>`).join("")+
+`<div class="tot"><span>الإجمالي (بدون الشحن)</span><span>${tot()} ج</span></div>
+<input class="f" id="nm" placeholder="الاسم" value="${a[0]}"><input class="f" id="ph" type="tel" placeholder="رقم الموبايل" value="${a[1]}">
+<textarea class="f" id="ad" rows="2" placeholder="العنوان بالتفصيل (المحافظة / المنطقة)">${a[2]}</textarea>
+<textarea class="f" id="nt" rows="2" placeholder="ملاحظات (اختياري)">${a[3]}</textarea>
+<button class="send" onclick="send()">اطلب على واتساب ✅</button>`}
+function send(){const nm=$("nm").value.trim(),ph=$("ph").value.trim(),ad=$("ad").value.trim();
+if(!nm||!ph||!ad){alert("اكتب الاسم والموبايل والعنوان");return}
+let t="طلب جديد من Smello 🌸\n\n"+cart.map(x=>`• ${x.n} (${x.s}) × ${x.q} = ${x.p*x.q} ج`).join("\n")+`\n\nالإجمالي: ${tot()} ج (بدون الشحن)\n\nالاسم: ${nm}\nالموبايل: ${ph}\nالعنوان: ${ad}`;
+const n=$("nt").value.trim();if(n)t+="\nملاحظات: "+n;
+location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+$("q").oninput=render;chips();render();upd();
+</script></body></html>
