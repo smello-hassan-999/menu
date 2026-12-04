@@ -175,8 +175,8 @@ function render(){const q=nrm($("q").value);let h="";
 $("backwrap").innerHTML=(cat||q)?`<button class="back" onclick="go('')">→ كل الأقسام</button>`:"";
 if(!cat&&!q){$("list").innerHTML=`<div class="tiles">`+CATS.map(c=>`<button class="tile${CATIMG[c]?" hasimg":""}${SOON.includes(c)?" soon":""}" ${CATIMG[c]?`style="background-image:linear-gradient(180deg,#3f145000 30%,#3f1450e6),url('${CATIMG[c]}')"`:""} onclick="go('${c}')"><span class="ic">${ICON[c]}</span>${c}${SOON.includes(c)&&CATIMG[c]?"":`<small>${SOON.includes(c)?"قريباً":P.filter(p=>p.c==c).length+" منتج"}</small>`}</button>`).join("")+`</div>`;return}
 for(const c of CATS){if(cat&&cat!=c&&!q)continue;
-if(q&&!P.some(p=>p.c==c&&nrm(p.n+" "+p.d).includes(q)))continue;
-const it=P.map((p,i)=>[p,i]).filter(([p])=>p.c==c&&(!q||nrm(p.n+" "+p.d).includes(q)));
+if(q&&!P.some(p=>p.c==c&&nrm(p.n+" "+p.d+" "+p.c).includes(q)))continue;
+const it=P.map((p,i)=>[p,i]).filter(([p])=>p.c==c&&(!q||nrm(p.n+" "+p.d+" "+p.c).includes(q)));
 h+=`<h2>${c}<small>${ICON[c]}</small></h2>`;
 if(!it.length){h+=`<div class="empty"><span class="es">✦</span><b>قريباً</b><span class="ex">هنضيف المنتجات هنا قريب إن شاء الله</span></div>`;continue}
 h+=`<div class="pgrid">`+it.map(([p,i])=>`<button class="pcard" onclick="openProd(${i})"><span class="ph">${p.img?`<img src="${p.img}"${p.fit?` class="fit"`:""} alt="">`:ICON[c]}</span><span class="pn">${p.n}</span></button>`).join("")+`</div>`}
