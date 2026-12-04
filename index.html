@@ -170,15 +170,17 @@ function save(){localStorage.setItem("smello_cart",JSON.stringify(cart));upd()}
 let direct=false;
 function go(c){cat=c;$("q").value="";render();window.scrollTo(0,0);
 {const ix=P.map((p,i)=>i).filter(i=>P[i].c==c);if(ix.length==1){direct=true;openProd(ix[0])}}}
-function render(){const q=$("q").value.trim().toLowerCase();let h="";
+function nrm(s){return (s||"").toString().toLowerCase().replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064a").replace(/\u0629/g,"\u0647").replace(/[\u064b-\u0652\u0640]/g,"").replace(/\s+/g," ").trim()}
+function render(){const q=nrm($("q").value);let h="";
 $("backwrap").innerHTML=(cat||q)?`<button class="back" onclick="go('')">→ كل الأقسام</button>`:"";
 if(!cat&&!q){$("list").innerHTML=`<div class="tiles">`+CATS.map(c=>`<button class="tile${CATIMG[c]?" hasimg":""}${SOON.includes(c)?" soon":""}" ${CATIMG[c]?`style="background-image:linear-gradient(180deg,#3f145000 30%,#3f1450e6),url('${CATIMG[c]}')"`:""} onclick="go('${c}')"><span class="ic">${ICON[c]}</span>${c}${SOON.includes(c)&&CATIMG[c]?"":`<small>${SOON.includes(c)?"قريباً":P.filter(p=>p.c==c).length+" منتج"}</small>`}</button>`).join("")+`</div>`;return}
-for(const c of CATS){if(cat&&cat!=c)continue;
-if(q&&!P.some(p=>p.c==c&&(p.n+p.d).toLowerCase().includes(q)))continue;
-const it=P.map((p,i)=>[p,i]).filter(([p])=>p.c==c&&(p.n+p.d).toLowerCase().includes(q));
+for(const c of CATS){if(cat&&cat!=c&&!q)continue;
+if(q&&!P.some(p=>p.c==c&&nrm(p.n+" "+p.d).includes(q)))continue;
+const it=P.map((p,i)=>[p,i]).filter(([p])=>p.c==c&&(!q||nrm(p.n+" "+p.d).includes(q)));
 h+=`<h2>${c}<small>${ICON[c]}</small></h2>`;
 if(!it.length){h+=`<div class="empty"><span class="es">✦</span><b>قريباً</b><span class="ex">هنضيف المنتجات هنا قريب إن شاء الله</span></div>`;continue}
 h+=`<div class="pgrid">`+it.map(([p,i])=>`<button class="pcard" onclick="openProd(${i})"><span class="ph">${p.img?`<img src="${p.img}"${p.fit?` class="fit"`:""} alt="">`:ICON[c]}</span><span class="pn">${p.n}</span></button>`).join("")+`</div>`}
+if(q&&!h)h=`<div class="empty"><span class="es">✦</span><b>مفيش نتائج</b><span class="ex">جرب كلمة تانية</span></div>`;
 $("list").innerHTML=h}
 let selV=0;
 let curP=null;
