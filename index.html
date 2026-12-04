@@ -128,12 +128,12 @@ header p{color:#7c5573!important;opacity:1!important}
 #q::placeholder{color:#a98da4}
 h2{color:#6f4166!important}h2 small{color:#b592ae!important}
 .back{background:#fff!important;border:1px solid #ecd9e9!important;color:#7c5573!important}
-.pcard .ph{background:linear-gradient(150deg,#f8e4f2 0%,#eed7ee 46%,#e3c6e6 100%)!important;border:1px solid #e8cfe3;box-shadow:0 10px 22px #b98bb022!important;padding:9px!important}
-.pcard .ph img{border-radius:13px!important;mix-blend-mode:multiply!important}
-.ppimg{mix-blend-mode:multiply!important}
-.ppimg{background:linear-gradient(150deg,#f8e4f2 0%,#eed7ee 46%,#e3c6e6 100%)!important;padding:10px!important}
+.pcard .ph{background:linear-gradient(150deg,#3f1450 0%,#7b2d8e 48%,#d6457f 100%)!important;border:0!important;box-shadow:0 10px 24px #7b2d8e33!important;padding:10px!important}
+.pcard .ph img{border-radius:11px!important;mix-blend-mode:multiply!important;opacity:.88!important}
+.ppwrap{background:linear-gradient(150deg,#3f1450 0%,#7b2d8e 48%,#d6457f 100%);padding:10px}
+.ppimg{mix-blend-mode:multiply;border-radius:11px;opacity:.9}
 .pcard .pn{color:#4a2b47!important}
-.pcard .ph img.fit,.ppimg.fit{object-fit:contain!important;background:linear-gradient(150deg,#f8e4f2,#e6cde8)!important;border-radius:13px!important}
+.pcard .ph img.fit,.ppimg.fit{object-fit:contain!important;background:transparent!important;border-radius:11px!important}
 .tile{box-shadow:0 10px 24px #b98bb026!important;border:1px solid #ead6e6!important}
 .tile:not(.hasimg){background:linear-gradient(150deg,#ecd8ea 0%,#dcc2e0 100%)!important;color:#4a2b47!important}
 .tile small{background:#ffffffb8!important;border:1px solid #e2c9de!important;color:#6f4166!important}
@@ -244,7 +244,7 @@ let curP=null;
 function pickV(btn,vi){selV=vi;const im=document.querySelector(".ppimg");if(im&&curP&&curP.vimg)im.src=curP.vimg[vi];for(const b of btn.parentElement.children)b.classList.remove("on");btn.classList.add("on")}
 function openProd(i){const p=P[i];selV=0;qtySel=1;curP=p;
 $("ppanel").innerHTML=`<button class="close" onclick="closeProd()">✕</button>`+
-(p.img?`<img class="ppimg${p.fit?" fit":""}" src="${p.img}" alt="">`:`<div class="pph">${ICON[p.c]}</div>`)+
+`<div class="ppwrap">`+(p.img?`<img class="ppimg${p.fit?" fit":""}" src="${p.img}" alt="">`:`<div class="pph">${ICON[p.c]}</div>`)+`</div>`+
 `<div class="ppbody"><div class="ppname">${p.n}</div>${p.d?`<div class="ppdesc">${p.d}</div>`:""}
 ${p.v?`<div class="vlabel">${p.vl||"الرائحة"}:</div><div class="vchips">${p.v.map((v,vi)=>`<button class="vchip${vi==0?" on":""}" onclick="pickV(this,${vi})">${v}</button>`).join("")}</div>`:""}
 <div class="qrow"><span class="ql">الكمية</span><div class="qb"><button onclick="qStep(-1)">−</button><span id="qv">1</span><button onclick="qStep(1)">+</button></div></div>
