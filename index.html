@@ -54,6 +54,11 @@ input.f,textarea.f,select.f{width:100%;padding:11px;margin-top:8px;border:1px so
 .pay span{font-size:13.5px;font-weight:800;color:#7b2d8e}
 .pay small{font-size:11px;color:#a05cb0;font-weight:600}
 .flab{font-size:12.5px;color:#7b2d8e;font-weight:800;margin-top:14px}
+.qrow{display:flex;align-items:center;justify-content:space-between;margin:14px 0 0;padding:10px 12px;border:1px solid #ecd6f0;border-radius:12px;background:#fdf6ff}
+.qrow .ql{font-size:14px;font-weight:700;color:#2b1030}
+.qrow .qb{display:flex;align-items:center;gap:12px}
+.qrow .qb button{width:34px;height:34px;border-radius:50%;border:1px solid #7b2d8e;background:#fff;color:#7b2d8e;font-size:19px;font-family:inherit;line-height:1;cursor:pointer}
+.qrow .qb span{min-width:26px;text-align:center;font-size:17px;font-weight:800;color:#2b1030}
 .send{width:100%;margin-top:12px;border:0;background:#25a244;color:#fff;padding:14px;border-radius:14px;font-size:17px}
 .close{position:absolute;top:12px;left:12px;z-index:2;border:0;background:#ffffffdd;border-radius:50%;width:36px;height:36px;font-size:17px;color:#4a1f52;box-shadow:0 2px 8px #0002}
 #panel .close{position:static;float:left;box-shadow:none;background:#f6ecf8}
@@ -135,8 +140,7 @@ const P=[
 {c:"مخمرية لمسة حرير",n:"Idol Musk",d:"مزيج بين الورد والمسك والفواكه والفانيليا والزهور البيضا. مستوحى من عطر (إيدول لانكوم)",img:"10-35-mk-idol.jpg",s:MOKH},
 {c:"مخمرية لمسة حرير",n:"Night Secret",d:"مزيج دافئ من الزهور والعسل والحمضيات والأخشاب ومسك الروم والعنبر. مستوحى من عطر (سكاندل باي نايت)",img:"11-36-mk-night.jpg",s:MOKH},
 {c:"مخمرية لمسة حرير",n:"باكت 4 أنواع",d:"الأنواع الأربعة (Viva، Pink Glow، Idol Musk، Night Secret) بحجم 10 جرام لكل نوع",img:"31-39-mk-pack4.jpg",s:[["باكت 4 أنواع (10 جرام × 4)",275]]},
-{c:"معطرات الجو",n:"Calm Wave",d:"معطر جو للبيت",s:[["250 مل",100]]},
-{c:"معطرات الجو",n:"Oud Bouquet",d:"معطر جو عودي",s:[["250 مل",100]]},{c:"معطرات الجو",n:"مضاوي (MADAWY)",d:"معطر شرقي يعطي إحساس بالفخامة مزيج من الفواكه والعنبر والمسك والعود\nمستوحى من عطر عود مضاوي (العربية للعود)",img:"2-image-04b16559.jpg",s:[["العبوة",null]]},{c:"معطرات الجو",n:"روز فانيلا (ROSE VANILLA)",d:"معطر مانسيرا روز فانيلا (Mancera Roses Vanille)\nعطر شرقي زهري بالفانيليا ويتميز بمزيج حلو ودافئ يجمع بين الورد والفانيليا مع لمسات حمضية وخشبية.",img:"3-image-6e68be49.jpg",s:[["العبوة",null]]},
+{c:"معطرات الجو",n:"مضاوي (MADAWY)",d:"معطر شرقي يعطي إحساس بالفخامة مزيج من الفواكه والعنبر والمسك والعود\nمستوحى من عطر عود مضاوي (العربية للعود)",img:"2-image-04b16559.jpg",s:[["العبوة",null]]},{c:"معطرات الجو",n:"روز فانيلا (ROSE VANILLA)",d:"معطر مانسيرا روز فانيلا (Mancera Roses Vanille)\nعطر شرقي زهري بالفانيليا ويتميز بمزيج حلو ودافئ يجمع بين الورد والفانيليا مع لمسات حمضية وخشبية.",img:"3-image-6e68be49.jpg",s:[["العبوة",null]]},
 {c:"بخور",n:"بخور عود",d:"بخور هرمي فاخر برائحة العود — 48 جرام",img:"5-oud-bright.jpg",fit:1,s:[["48 جرام",195]]},{c:"بخور",n:"بخور سمار",d:"بخور هرمي فاخر برائحة السمار — 48 جرام",img:"2-inc-summar.jpg",fit:1,s:[["48 جرام",195]]},{c:"بخور",n:"بخور عود الصندل",d:"بخور هرمي فاخر برائحة عود الصندل — 48 جرام",img:"3-inc-sandal.jpg",fit:1,s:[["48 جرام",195]]},{c:"بخور",n:"بخور 12 قمع + ستاند",d:"12 قمع بخور مع ستاند",img:"4-inc-12cones.jpg",fit:1,s:[["12 قمع + ستاند",195]]},
 {c:"مسك",n:"مسك بودر",d:"مزيج بين المسك الأبيض واللمسات البودرية الناعمة لإحساس رائع بالنضافة والانتعاش",img:"1-musk-powder.jpg",s:MUSK},
 {c:"مسك",n:"مسك عسل",d:"مزيج حلو من الفانيليا والعسل والمسك مع لمسة من الزهور",img:"1-musk-honey2.jpg",s:MUSK},
@@ -179,16 +183,20 @@ $("list").innerHTML=h}
 let selV=0;
 let curP=null;
 function pickV(btn,vi){selV=vi;const im=document.querySelector(".ppimg");if(im&&curP&&curP.vimg)im.src=curP.vimg[vi];for(const b of btn.parentElement.children)b.classList.remove("on");btn.classList.add("on")}
-function openProd(i){const p=P[i];selV=0;curP=p;
+function openProd(i){const p=P[i];selV=0;qtySel=1;curP=p;
 $("ppanel").innerHTML=`<button class="close" onclick="closeProd()">✕</button>`+
 (p.img?`<img class="ppimg${p.fit?" fit":""}" src="${p.img}" alt="">`:`<div class="pph">${ICON[p.c]}</div>`)+
 `<div class="ppbody"><div class="ppname">${p.n}</div>${p.d?`<div class="ppdesc">${p.d}</div>`:""}
 ${p.v?`<div class="vlabel">${p.vl||"الرائحة"}:</div><div class="vchips">${p.v.map((v,vi)=>`<button class="vchip${vi==0?" on":""}" onclick="pickV(this,${vi})">${v}</button>`).join("")}</div>`:""}
+<div class="qrow"><span class="ql">الكمية</span><div class="qb"><button onclick="qStep(-1)">−</button><span id="qv">1</span><button onclick="qStep(1)">+</button></div></div>
 <div class="sizes">${p.s.map((x,j)=>x[1]==null?`<div class="sz wait"><span>${x[0]}</span><b>السعر قريباً</b></div>`:`<button class="sz" onclick="add(${i},${j},this)"><span>${x[0]}</span><b>${x[1]} ج${x[2]?` <s class="old">${x[2]} ج</s>`:""}</b><em>+ أضف للسلة</em></button>`).join("")}</div></div>`;
 $("psheet").style.display="block"}
 function closeProd(){$("psheet").style.display="none";if(direct){direct=false;go("")}}
-function add(i,j,btn){if(P[i].s[j][1]==null)return;const vv=P[i].v?" · "+P[i].v[selV]:"";const k=P[i].n+"|"+P[i].s[j][0]+vv;
-const e=cart.find(x=>x.k==k);if(e)e.q++;else cart.push({k,n:P[i].n,s:P[i].s[j][0]+vv,p:P[i].s[j][1],q:1});save();
+let qtySel=1;
+function qStep(d){qtySel=Math.max(1,qtySel+d);const q=$("qv");if(q)q.textContent=qtySel}
+function add(i,j,btn){if(P[i].s[j][1]==null)return;const nq=Math.max(1,qtySel);const vv=P[i].v?" · "+P[i].v[selV]:"";const k=P[i].n+"|"+P[i].s[j][0]+vv;
+const e=cart.find(x=>x.k==k);if(e)e.q+=nq;else cart.push({k,n:P[i].n,s:P[i].s[j][0]+vv,p:P[i].s[j][1],q:nq});save();
+qtySel=1;const qv0=$("qv");if(qv0)qv0.textContent="1";
 if(btn){const e=btn.querySelector("em");e.textContent="✓ تمت الإضافة";btn.classList.add("ok");setTimeout(()=>{e.textContent="+ أضف للسلة";btn.classList.remove("ok")},900)}
 if(navigator.vibrate)navigator.vibrate(30)}
 const tot=()=>cart.reduce((a,x)=>a+x.p*x.q,0),cnt=()=>cart.reduce((a,x)=>a+x.q,0);
