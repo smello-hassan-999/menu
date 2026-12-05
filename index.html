@@ -181,15 +181,18 @@ header p{color:#fff!important;opacity:.92!important}
 .pcard .ph img.fit,.ppimg.fit{background:#fff!important}
 h2{color:#7b2d8e!important}h2 small{color:#b06fc0!important}
 #q{border:1px solid #f1d9f5!important}
-.rev{margin:26px 0 8px;padding:18px 0 14px;background:linear-gradient(180deg,#fbf1fb,#fdf8fc);border-top:1px solid #f0dcf3;border-bottom:1px solid #f0dcf3}
-.rev h2{margin:0 12px 4px}
-.rtrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 14px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.revwrap{margin:24px 12px 10px;padding:16px 0 10px;border:2px solid #c9a24a;border-radius:26px;background:linear-gradient(180deg,#fdf6fb,#faf0fb);box-shadow:0 8px 24px #7b2d8e14,inset 0 0 0 4px #fff;overflow:hidden;position:relative}
+.revwrap h2{margin:0;text-align:center;font-size:21px;letter-spacing:.5px}
+.revwrap h2 small{display:block;margin-top:5px;font-size:11px;letter-spacing:2px;font-weight:700;color:#c9a24a!important}
+.rhint{margin:7px 0 0;text-align:center;font-size:11px;color:#a05cb0;font-weight:600}
+.rtrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center}
 .rtrack::-webkit-scrollbar{display:none}
-.rq{flex:none;width:78%;max-width:300px;scroll-snap-align:center;background:#fff;border:1px solid #f0dcf3;border-radius:18px;padding:18px 16px 14px;box-shadow:0 4px 14px #7b2d8e12;position:relative;display:flex;flex-direction:column;justify-content:space-between}
-.rq::before{content:"\201D";position:absolute;top:4px;right:14px;font-family:Georgia,serif;font-size:48px;line-height:1;color:#e8c9f5}
-.rq p{margin:16px 0 12px;font-size:14.5px;line-height:1.9;color:#4a1f52;font-weight:600}
-.rq small{display:block;font-size:11.5px;color:#a05cb0;font-weight:700}
-.rq small::before{content:"\2605\2605\2605\2605\2605 ";color:#c9a24a;letter-spacing:2px}
+.rcard{flex:none;width:84%;max-width:330px;scroll-snap-align:center;background:#fff;border:1px solid #f2dcf6;border-radius:16px;padding:6px;box-shadow:0 6px 16px #7b2d8e14;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rcard img{width:100%;height:auto;display:block;border-radius:11px}
+#lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:10px;background:#180a1cee}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:86vh;border-radius:12px;object-fit:contain;box-shadow:0 12px 40px #000a}
+#lb .lbx{position:absolute;top:14px;left:14px;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:19px;line-height:40px;text-align:center;cursor:pointer;padding:0}
 .en{display:inline-block;unicode-bidi:isolate;direction:ltr;font-size:.92em;letter-spacing:.2px}
 .pcard .pn .en{font-weight:500;color:#8a5f94}
 </style><style>
@@ -207,10 +210,11 @@ h2{color:#7b2d8e!important}h2 small{color:#b06fc0!important}
 <header><div class="orn">✦ ✦ ✦</div><h1>Smello</h1><div class="slogan">انتعاش مع كل رشة</div><div class="gl"></div><p>اختار منتجاتك واطلب على واتساب</p></header>
 <div class="bar"><input id="q" placeholder="🔍 ابحث عن منتج"><div id="backwrap"></div></div>
 <div id="list"></div>
-<section id="rev" class="rev"><h2>رفيوهات<small>✦ من عملائنا ✦</small></h2><div class="rtrack"><div class="rq"><p>مسك الرمان مختلف عن أي مسك رمان شميته قبل كده</p><small>مسك الرمان</small></div><div class="rq"><p>المخمرية تحفة، ريحتها رهيبة بجد</p><small>المخمرية</small></div><div class="rq"><p>البادي سبلاش تحفة، ريحته فوّاحة وثابتة، ولما بكوي هدومي بتفوح أكتر</p><small>البادي سبلاش</small></div><div class="rq"><p>روعة روايح المسك دي، أحلى ريحة مسك بودر شميتها في حياتي</p><small>المسكات الجديدة</small></div><div class="rq"><p>كلهم ريحتهم تحفة أحلى من بعض، بالذات Golden Night</p><small>Golden Night</small></div><div class="rq"><p>المعطرات ليهم حق يقولوا دول برفيومز بجد مش معطر</p><small>المعطرات</small></div><div class="rq"><p>مفيش حاجة اخدتها منك إلا وكانت كلمة تحفة قليلة عليها</p><small>عميلة من عملائنا</small></div></div></section>
+<section id="rev" class="revwrap"><h2>رفيوهات<small>✦ من عملائنا ✦</small></h2><p class="rhint">اضغط على الصورة لتكبيرها · اسحب لليسار</p><div class="rtrack"><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="1-rv01.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="2-rv02.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="3-rv03.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="4-rv04.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="5-rv05.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="6-rv06.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="7-rv07.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="8-rv08.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="9-rv09.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="10-rv10.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="11-rv11.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div><div class="rcard" onclick="openLB(this.querySelector('img').src)"><img src="12-rv12.jpg" alt="رأي عميلة من عملائنا" loading="lazy"></div></div></section>
 <p class="note">الأسعار والمنتجات تجريبية الآن</p>
 <button id="fab" onclick="openCart()"><span id="fc">🛒 السلة (0)</span><span id="ft">0 ج</span></button>
 <div id="sheet" class="sheet" onclick="if(event.target===this)closeCart()"><div id="panel"></div></div>
+<div id="lb" onclick="if(event.target===this)closeLB()"><button class="lbx" onclick="closeLB()">✕</button><img id="lbi" src="" alt="رأي عميلة"></div>
 <div id="psheet" class="sheet" onclick="if(event.target===this)closeProd()"><div id="ppanel"></div></div>
 <script>
 // ===== إعدادات: غيّر الرقم والمنتجات من هنا =====
@@ -334,5 +338,7 @@ let t="طلب جديد من Smello ✿\n\n"+cart.map(x=>`• ${x.n} (${x.s}) × 
 if(lm)t+="\nعلامة مميزة: "+lm;
 const n=$("nt").value.trim();if(n)t+="\nملاحظات: "+n;
 location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function openLB(s){$("lbi").src=s;$("lb").classList.add("on");document.body.style.overflow="hidden"}
+function closeLB(){$("lb").classList.remove("on");$("lbi").src="";document.body.style.overflow=""}
 $("q").oninput=render;render();upd();
 </script></body></html>
