@@ -185,9 +185,9 @@ h2{color:#7b2d8e!important}h2 small{color:#b06fc0!important}
 .revwrap h2{margin:0;text-align:center;font-size:21px;letter-spacing:.5px}
 .revwrap h2 small{display:block;margin-top:5px;font-size:11px;letter-spacing:2px;font-weight:700;color:#c9a24a!important}
 .rhint{margin:7px 0 0;text-align:center;font-size:11px;color:#a05cb0;font-weight:600}
-.rtrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:flex-start}
+.rtrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;align-items:center;overflow-y:hidden;transition:height .28s ease}
 .rtrack::-webkit-scrollbar{display:none}
-.rcard{flex:none;width:84%;max-width:330px;scroll-snap-align:center;background:#fff;border:1px solid #f2dcf6;border-radius:16px;padding:6px;box-shadow:0 6px 16px #7b2d8e14;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rcard{flex:none;width:84%;max-width:330px;scroll-snap-align:center;background:#fff;border:1px solid #f2dcf6;border-radius:16px;padding:5px;box-shadow:0 6px 16px #7b2d8e14;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .rcard img{width:100%;height:auto;display:block;border-radius:11px}
 #lb{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:10px;background:#180a1cee}
 #lb.on{display:flex}
@@ -278,7 +278,7 @@ let direct=false;
 function go(c){cat=c;$("q").value="";render();window.scrollTo(0,0);
 {const ix=P.map((p,i)=>i).filter(i=>P[i].c==c);if(ix.length==1){direct=true;openProd(ix[0])}}}
 function nrm(s){return (s||"").toString().toLowerCase().replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064a").replace(/\u0629/g,"\u0647").replace(/[\u064b-\u0652\u0640]/g,"").replace(/\s+/g," ").trim()}
-function render(){const q=nrm($("q").value);let h="";$("rev").style.display=(!cat&&!q)?"block":"none";
+function render(){const q=nrm($("q").value);let h="";$("rev").style.display=(!cat&&!q)?"block":"none";if(!cat&&!q)setTimeout(rvH,0);
 $("backwrap").innerHTML=(cat||q)?`<button class="back" onclick="go('')">→ كل الأقسام</button>`:"";
 if(!cat&&!q){$("list").innerHTML=`<div class="tiles">`+CATS.map(c=>`<button class="tile${CATIMG[c]?" hasimg":""}${SOON.includes(c)?" soon":""}" onclick="go('${c}')">${CATIMG[c]?`<span class="tp" style="background-image:url('${CATIMG[c]}')"></span>`:""}<span class="ic">${ICON[c]}</span>${c}${SOON.includes(c)&&CATIMG[c]?"":`<small>${SOON.includes(c)?"قريباً":P.filter(p=>p.c==c).length+" منتج"}</small>`}</button>`).join("")+`</div>`;return}
 for(const c of CATS){if(cat&&cat!=c&&!q)continue;
@@ -338,6 +338,8 @@ let t="طلب جديد من Smello ✿\n\n"+cart.map(x=>`• ${x.n} (${x.s}) × 
 if(lm)t+="\nعلامة مميزة: "+lm;
 const n=$("nt").value.trim();if(n)t+="\nملاحظات: "+n;
 location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
+function rvH(){const t=document.querySelector(".rtrack");if(!t||!t.offsetWidth)return;const cs=t.querySelectorAll(".rcard");if(!cs.length)return;const r=t.getBoundingClientRect(),c=r.left+r.width/2;let best=null,bd=1e9;cs.forEach(el=>{const b=el.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-c);if(d<bd){bd=d;best=el}});if(best)t.style.height=best.offsetHeight+"px"}
+(function(){const t=document.querySelector(".rtrack");if(!t)return;t.addEventListener("scroll",()=>{clearTimeout(window.__rt);window.__rt=setTimeout(rvH,60)});window.addEventListener("resize",rvH);rvH()})();
 function openLB(s){$("lbi").src=s;$("lb").classList.add("on");document.body.style.overflow="hidden"}
 function closeLB(){$("lb").classList.remove("on");$("lbi").src="";document.body.style.overflow=""}
 $("q").oninput=render;render();upd();
