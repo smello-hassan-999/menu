@@ -181,7 +181,18 @@ header p{color:#fff!important;opacity:.92!important}
 .pcard .ph img.fit,.ppimg.fit{background:#fff!important}
 h2{color:#7b2d8e!important}h2 small{color:#b06fc0!important}
 #q{border:1px solid #f1d9f5!important}
-</style></head><body>
+</style><style>
+/* ---- review fixes ---- */
+.bar{padding:10px 8px 12px!important;box-shadow:0 8px 18px #3f14501f!important;border-bottom:1px solid #f0dff0!important}
+#list{padding-top:6px}
+.ph{position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#ffffff00 35%,#ffffff26 50%,#ffffff00 65%);animation:phsh 1.1s linear infinite;pointer-events:none}
+.ph.ok::after{display:none}
+@keyframes phsh{from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+.ph.wide{aspect-ratio:16/10!important}
+.ph.wide img{object-fit:cover!important;background:transparent!important}
+</style>
+</head><body>
 <header><div class="orn">✦ ✦ ✦</div><h1>Smello</h1><div class="slogan">انتعاش مع كل رشة</div><div class="gl"></div><p>اختار منتجاتك واطلب على واتساب</p></header>
 <div class="bar"><input id="q" placeholder="🔍 ابحث عن منتج"><div id="backwrap"></div></div>
 <div id="list"></div>
@@ -231,7 +242,7 @@ const P=[
 {c:"باندل",n:"Golden Night",d:"بادي لوشن 125 مل + بادي سبلاش 125 مل",img:"7-44-bundle-golden.jpg",s:[["لوشن + اسبلاش (125 مل)",240,270]]},
 {c:"باندل",n:"Strawberry Velvet",d:"بادي لوشن 125 مل + بادي سبلاش 125 مل",img:"8-45-bundle-strawberry.jpg",s:[["لوشن + اسبلاش (125 مل)",240,270]]},
 {c:"باندل",n:"تراب الدهب",d:"بادي لوشن 125 مل + بادي سبلاش 125 مل",img:"10-46-bundle-turab.jpg",s:[["لوشن + اسبلاش (125 مل)",240,270]]},
-{c:"باندل",n:"Just Pink",d:"بادي لوشن 125 مل + بادي سبلاش 125 مل",img:"11-47-bundle-justpink.jpg",s:[["لوشن + اسبلاش (125 مل)",240,270]]},,
+{c:"باندل",n:"Just Pink",d:"بادي لوشن 125 مل + بادي سبلاش 125 مل",img:"11-47-bundle-justpink.jpg",s:[["لوشن + اسبلاش (125 مل)",240,270]]},
 {c:"معطرات الجو",n:"لوليتا (Lolita)",d:"معطر جو فاكهي شوجري — تفاح حلوى وكريمة مخفوقة وفانيليا.",img:"lolita.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]},
 {c:"معطرات الجو",n:"عود شيخة (Oud Sheikha)",d:"معطر شرقي دافي — عود وزهور ومسك وأخشاب، بديل للبخور.",img:"oud-sheikha.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]},
 {c:"معطرات الجو",n:"بلو جاردن (Blue Jordin)",d:"ريحة نضافة داوني — للجو والمفروشات والتواليت والهدوم.",img:"blue-jordin.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]},
@@ -255,7 +266,7 @@ if(q&&!P.some(p=>p.c==c&&nrm(p.n+" "+p.d+" "+p.c).includes(q)))continue;
 const it=P.map((p,i)=>[p,i]).filter(([p])=>p.c==c&&(!q||nrm(p.n+" "+p.d+" "+p.c).includes(q)));
 h+=`<h2>${c}<small>${ICON[c]}</small></h2>`;
 if(!it.length){h+=`<div class="empty"><span class="es">✦</span><b>قريباً</b><span class="ex">هنضيف المنتجات هنا قريب إن شاء الله</span></div>`;continue}
-h+=`<div class="pgrid">`+it.map(([p,i])=>`<button class="pcard" onclick="openProd(${i})"><span class="ph">${p.img?`<img src="${p.img}"${p.fit?` class="fit"`:""} alt="">`:ICON[c]}</span><span class="pn">${p.n}</span></button>`).join("")+`</div>`}
+h+=`<div class="pgrid">`+it.map(([p,i])=>`<button class="pcard" onclick="openProd(${i})"><span class="ph${p.fit?" wide":""}">${p.img?`<img src="${p.img}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('ok')" alt="">`:ICON[c]}</span><span class="pn">${p.n}</span></button>`).join("")+`</div>`}
 if(q&&!h)h=`<div class="empty"><span class="es">✦</span><b>مفيش نتائج</b><span class="ex">جرب كلمة تانية</span></div>`;
 $("list").innerHTML=h}
 let selV=0;
@@ -302,7 +313,7 @@ function send(){const nm=$("nm").value.trim(),ph=$("ph").value.trim(),gv=$("gv")
 if(!cart.length){alert("السلة فاضية");return}
 if(!nm||!ph||!gv||!ds||!st){alert("اكتب الاسم والموبايل والمحافظة والحي والشارع");return}
 const pd=ph.replace(/[^0-9]/g,"");if(pd.length<10||pd.length>13){alert("راجع رقم الموبايل");return}
-let t="طلب جديد من Smello 🌸\n\n"+cart.map(x=>`• ${x.n} (${x.s}) × ${x.q} = ${x.p*x.q} ج`).join("\n")+`\n\nالإجمالي: ${tot()} ج (بدون الشحن)\nالدفع: عند الاستلام\n\nالاسم: ${nm}\nالموبايل: ${ph}\nالمحافظة: ${gv}\nالحي: ${ds}\nالشارع: ${st}`;
+let t="طلب جديد من Smello ✿\n\n"+cart.map(x=>`• ${x.n} (${x.s}) × ${x.q} = ${x.p*x.q} ج`).join("\n")+`\n\nالإجمالي: ${tot()} ج (بدون الشحن)\nالدفع: عند الاستلام\n\nالاسم: ${nm}\nالموبايل: ${ph}\nالمحافظة: ${gv}\nالحي: ${ds}\nالشارع: ${st}`;
 if(lm)t+="\nعلامة مميزة: "+lm;
 const n=$("nt").value.trim();if(n)t+="\nملاحظات: "+n;
 location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t)}
