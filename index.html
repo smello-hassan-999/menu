@@ -161,6 +161,26 @@ input.f,textarea.f,select.f{border:1px solid #ecd9e9!important;background:#fffdf
 .send{background:linear-gradient(120deg,#2f9e5f,#43b56f)!important}
 #fab{background:linear-gradient(120deg,#2f9e5f,#43b56f)!important}
 .close{background:#ffffffdd!important;color:#6f4166!important}
+/* ===== trendy deep violet-magenta + gold ===== */
+header{background:radial-gradient(circle at 15% 20%,#ffb3d9aa 0,#ffb3d900 40%),radial-gradient(circle at 88% 85%,#d9a6ff88 0,#d9a6ff00 45%),linear-gradient(160deg,#3f1450 0%,#7b2d8e 48%,#d6457f 100%)!important;border-bottom:0!important;padding:34px 16px 30px!important;box-shadow:0 10px 26px #7b2d8e40}
+header::before,header::after{border-color:#f5d98b66!important}
+.orn{color:#f5d98b!important}
+header h1{background:linear-gradient(180deg,#fff 30%,#f9e3a4 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(0 3px 8px #0004)!important}
+header .slogan{color:#f9e3a4!important}
+header p{color:#fff!important;opacity:.92!important}
+.gl{background:linear-gradient(90deg,#f5d98b00,#f5d98b,#f5d98b00)!important}
+.tile,.tile.hasimg,.tile:not(.hasimg){background:linear-gradient(155deg,#3f1450 0%,#7b2d8e 55%,#d6457f 100%)!important;background-image:linear-gradient(155deg,#3f1450 0%,#7b2d8e 55%,#d6457f 100%)!important;color:#f9e3a4!important;border:1px solid #f5d98b88!important;box-shadow:0 10px 24px #7b2d8e40!important;text-shadow:none!important;min-height:0!important;padding:10px 10px 12px!important;justify-content:flex-start!important;gap:8px!important}
+.tile .tp{display:block;width:100%;height:132px;border-radius:14px;background-size:cover;background-position:center;background-color:#fff}
+.tile.hasimg .ic{display:none!important}
+.tile small,.tile.hasimg small{background:#ffffff26!important;border:1px solid #f5d98b66!important;color:#fff!important}
+.tile.soon small{background:#f5d98b!important;border-color:#f5d98b!important;color:#3f1450!important;font-weight:700}
+.pcard .ph{background:linear-gradient(155deg,#3f1450 0%,#7b2d8e 55%,#d6457f 100%)!important;border:1px solid #f5d98b88!important;padding:7px!important;box-shadow:0 10px 24px #7b2d8e33!important}
+.pcard .ph img{mix-blend-mode:normal!important;opacity:1!important;border-radius:13px!important}
+.ppwrap{background:linear-gradient(155deg,#3f1450 0%,#7b2d8e 55%,#d6457f 100%)!important;padding:8px 8px 0!important}
+.ppimg{mix-blend-mode:normal!important;opacity:1!important;border-radius:14px!important}
+.pcard .ph img.fit,.ppimg.fit{background:#fff!important}
+h2{color:#7b2d8e!important}h2 small{color:#b06fc0!important}
+#q{border:1px solid #f1d9f5!important}
 </style></head><body>
 <header><div class="orn">✦ ✦ ✦</div><h1>Smello</h1><div class="slogan">انتعاش مع كل رشة</div><div class="gl"></div><p>اختار منتجاتك واطلب على واتساب</p></header>
 <div class="cod"><span class="ci">💵</span><div><b>الدفع عند الاستلام متاح</b><small>تدفع لما الطلب يوصلك</small></div></div>
@@ -230,7 +250,7 @@ function go(c){cat=c;$("q").value="";render();window.scrollTo(0,0);
 function nrm(s){return (s||"").toString().toLowerCase().replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064a").replace(/\u0629/g,"\u0647").replace(/[\u064b-\u0652\u0640]/g,"").replace(/\s+/g," ").trim()}
 function render(){const q=nrm($("q").value);let h="";
 $("backwrap").innerHTML=(cat||q)?`<button class="back" onclick="go('')">→ كل الأقسام</button>`:"";
-if(!cat&&!q){$("list").innerHTML=`<div class="tiles">`+CATS.map(c=>`<button class="tile${CATIMG[c]?" hasimg":""}${SOON.includes(c)?" soon":""}" ${CATIMG[c]?`style="background-image:linear-gradient(180deg,#3f145000 26%,#4b2b4ae6),url('${CATIMG[c]}')"`:""} onclick="go('${c}')"><span class="ic">${ICON[c]}</span>${c}${SOON.includes(c)&&CATIMG[c]?"":`<small>${SOON.includes(c)?"قريباً":P.filter(p=>p.c==c).length+" منتج"}</small>`}</button>`).join("")+`</div>`;return}
+if(!cat&&!q){$("list").innerHTML=`<div class="tiles">`+CATS.map(c=>`<button class="tile${CATIMG[c]?" hasimg":""}${SOON.includes(c)?" soon":""}" onclick="go('${c}')">${CATIMG[c]?`<span class="tp" style="background-image:url('${CATIMG[c]}')"></span>`:""}<span class="ic">${ICON[c]}</span>${c}${SOON.includes(c)&&CATIMG[c]?"":`<small>${SOON.includes(c)?"قريباً":P.filter(p=>p.c==c).length+" منتج"}</small>`}</button>`).join("")+`</div>`;return}
 for(const c of CATS){if(cat&&cat!=c&&!q)continue;
 if(q&&!P.some(p=>p.c==c&&nrm(p.n+" "+p.d+" "+p.c).includes(q)))continue;
 const it=P.map((p,i)=>[p,i]).filter(([p])=>p.c==c&&(!q||nrm(p.n+" "+p.d+" "+p.c).includes(q)));
