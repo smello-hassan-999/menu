@@ -268,7 +268,7 @@ const P=[
 {c:"معطرات الجو",n:"بلو جاردن (Blue Jordin)",d:"ريحة نضافة داوني — للجو والمفروشات والتواليت والهدوم.",img:"blue-jordin.svg",s:[["125 مل",35],["250 مل",60],["550 مل",110]]},
 {c:"معطرات الجو",n:"كاندي (Candy)",d:"شوجري فاكهي — غزل بنات وكراميل وفانيليا مع فواكه.",img:"candy.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
 {c:"معطرات الجو",n:"ماجيك (Magic)",d:"عطر نسائي زهري فاكهي منعش وفواح.",img:"magic.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
-{c:"معطرات الجو",n:"مارشميلو (Marshmallow)",d:"بودري ناعم وفريش — زهور وفانيليا ومسك ولوز.",img:"marshmallow.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]}
+{c:"معطرات الجو",n:"مارشميلو (Marshmallow)",d:"بودري ناعم وفريش — زهور وفانيليا ومسك ولوز.",img:"marshmallow.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
 {c:"معطرات الجو",n:"كلمات الشرق (KOLEMAT)",d:"عطر شرقي سويت خشبي، يجمع بين التوابل الدافئة كالزعفران والقرفة، واللمسات الخشبية مع العنبر والفانيلا.",img:"1-image-e4604577.jpg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
 ];
 // ================================================
@@ -280,7 +280,7 @@ function go(c){cat=c;$("q").value="";render();window.scrollTo(0,0);
 {const ix=P.map((p,i)=>i).filter(i=>P[i].c==c);if(ix.length==1){direct=true;openProd(ix[0])}}}
 function nrm(s){return (s||"").toString().toLowerCase().replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064a").replace(/\u0629/g,"\u0647").replace(/[\u064b-\u0652\u0640]/g,"").replace(/\s+/g," ").trim()}
 function render(){const q=nrm($("q").value);let h="";$("rev").style.display=(!cat&&!q)?"block":"none";if(!cat&&!q)setTimeout(rvH,0);
-$("backwrap").innerHTML=(cat||q)?`<button class="back" onclick="go('')">→ كل الأقسام</button>`:"";
+$("backwrap").innerHTML=(cat||q)?`<button class="back" onclick="go('')">→ كل المنتجات</button>`:"";
 if(!cat&&!q){$("list").innerHTML=`<div class="tiles">`+CATS.map(c=>`<button class="tile${CATIMG[c]?" hasimg":""}${SOON.includes(c)?" soon":""}" onclick="go('${c}')">${CATIMG[c]?`<span class="tp" style="background-image:url('${CATIMG[c]}')"></span>`:""}<span class="ic">${ICON[c]}</span>${c}${SOON.includes(c)&&CATIMG[c]?"":`<small>${SOON.includes(c)?"قريباً":P.filter(p=>p.c==c).length+" منتج"}</small>`}</button>`).join("")+`</div>`;return}
 for(const c of CATS){if(cat&&cat!=c&&!q)continue;
 if(q&&!P.some(p=>p.c==c&&nrm(p.n+" "+p.d+" "+p.c).includes(q)))continue;
