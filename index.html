@@ -181,6 +181,15 @@ header p{color:#fff!important;opacity:.92!important}
 .pcard .ph img.fit,.ppimg.fit{background:#fff!important}
 h2{color:#7b2d8e!important}h2 small{color:#b06fc0!important}
 #q{border:1px solid #f1d9f5!important}
+.rev{margin:26px 0 8px;padding:18px 0 14px;background:linear-gradient(180deg,#fbf1fb,#fdf8fc);border-top:1px solid #f0dcf3;border-bottom:1px solid #f0dcf3}
+.rev h2{margin:0 12px 4px}
+.rtrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 14px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rtrack::-webkit-scrollbar{display:none}
+.rq{flex:none;width:78%;max-width:300px;scroll-snap-align:center;background:#fff;border:1px solid #f0dcf3;border-radius:18px;padding:18px 16px 14px;box-shadow:0 4px 14px #7b2d8e12;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.rq::before{content:"\201D";position:absolute;top:4px;right:14px;font-family:Georgia,serif;font-size:48px;line-height:1;color:#e8c9f5}
+.rq p{margin:16px 0 12px;font-size:14.5px;line-height:1.9;color:#4a1f52;font-weight:600}
+.rq small{display:block;font-size:11.5px;color:#a05cb0;font-weight:700}
+.rq small::before{content:"\2605\2605\2605\2605\2605 ";color:#c9a24a;letter-spacing:2px}
 </style><style>
 /* ---- review fixes ---- */
 .bar{padding:10px 8px 12px!important;box-shadow:0 8px 18px #3f14501f!important;border-bottom:1px solid #f0dff0!important}
@@ -196,6 +205,7 @@ h2{color:#7b2d8e!important}h2 small{color:#b06fc0!important}
 <header><div class="orn">✦ ✦ ✦</div><h1>Smello</h1><div class="slogan">انتعاش مع كل رشة</div><div class="gl"></div><p>اختار منتجاتك واطلب على واتساب</p></header>
 <div class="bar"><input id="q" placeholder="🔍 ابحث عن منتج"><div id="backwrap"></div></div>
 <div id="list"></div>
+<section id="rev" class="rev"><h2>رفيوهات<small>✦ من عملائنا ✦</small></h2><div class="rtrack"><div class="rq"><p>مسك الرمان مختلف عن أي مسك رمان شميته قبل كده</p><small>مسك الرمان</small></div><div class="rq"><p>المخمرية تحفة، ريحتها رهيبة بجد</p><small>المخمرية</small></div><div class="rq"><p>البادي سبلاش تحفة، ريحته فوّاحة وثابتة، ولما بكوي هدومي بتفوح أكتر</p><small>البادي سبلاش</small></div><div class="rq"><p>روعة روايح المسك دي، أحلى ريحة مسك بودر شميتها في حياتي</p><small>المسكات الجديدة</small></div><div class="rq"><p>كلهم ريحتهم تحفة أحلى من بعض، بالذات Golden Night</p><small>Golden Night</small></div><div class="rq"><p>المعطرات ليهم حق يقولوا دول برفيومز بجد مش معطر</p><small>المعطرات</small></div><div class="rq"><p>مفيش حاجة اخدتها منك إلا وكانت كلمة تحفة قليلة عليها</p><small>عميلة من عملائنا</small></div></div></section>
 <p class="note">الأسعار والمنتجات تجريبية الآن</p>
 <button id="fab" onclick="openCart()"><span id="fc">🛒 السلة (0)</span><span id="ft">0 ج</span></button>
 <div id="sheet" class="sheet" onclick="if(event.target===this)closeCart()"><div id="panel"></div></div>
@@ -227,7 +237,7 @@ const P=[
 {c:"مخمرية لمسة حرير",n:"Idol Musk",d:"مزيج بين الورد والمسك والفواكه والفانيليا والزهور البيضا. مستوحى من عطر (إيدول لانكوم)",img:"10-35-mk-idol.jpg",s:MOKH},
 {c:"مخمرية لمسة حرير",n:"Night Secret",d:"مزيج دافئ من الزهور والعسل والحمضيات والأخشاب ومسك الروم والعنبر. مستوحى من عطر (سكاندل باي نايت)",img:"11-36-mk-night.jpg",s:MOKH},
 {c:"مخمرية لمسة حرير",n:"باكت 4 أنواع",d:"الأنواع الأربعة (Viva، Pink Glow، Idol Musk، Night Secret) بحجم 10 جرام لكل نوع",img:"31-39-mk-pack4.jpg",s:[["باكت 4 أنواع (10 جرام × 4)",275]]},
-{c:"معطرات الجو",n:"مضاوي (MADAWY)",d:"معطر شرقي يعطي إحساس بالفخامة مزيج من الفواكه والعنبر والمسك والعود\nمستوحى من عطر عود مضاوي (العربية للعود)",img:"2-image-04b16559.jpg",s:[["العبوة",null]]},{c:"معطرات الجو",n:"روز فانيلا (ROSE VANILLA)",d:"معطر مانسيرا روز فانيلا (Mancera Roses Vanille)\nعطر شرقي زهري بالفانيليا ويتميز بمزيج حلو ودافئ يجمع بين الورد والفانيليا مع لمسات حمضية وخشبية.",img:"3-image-6e68be49.jpg",s:[["العبوة",null]]},
+{c:"معطرات الجو",n:"مضاوي (MADAWY)",d:"معطر شرقي يعطي إحساس بالفخامة مزيج من الفواكه والعنبر والمسك والعود\nمستوحى من عطر عود مضاوي (العربية للعود)",img:"2-image-04b16559.jpg",s:[["125 مل",55],["250 مل",95],["550 مل",185]]},{c:"معطرات الجو",n:"روز فانيلا (ROSE VANILLA)",d:"معطر مانسيرا روز فانيلا (Mancera Roses Vanille)\nعطر شرقي زهري بالفانيليا ويتميز بمزيج حلو ودافئ يجمع بين الورد والفانيليا مع لمسات حمضية وخشبية.",img:"3-image-6e68be49.jpg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
 {c:"بخور",n:"بخور عود",d:"بخور هرمي فاخر برائحة العود — 48 جرام",img:"5-oud-bright.jpg",fit:1,s:[["48 جرام",195]]},{c:"بخور",n:"بخور سمار",d:"بخور هرمي فاخر برائحة السمار — 48 جرام",img:"2-inc-summar.jpg",fit:1,s:[["48 جرام",195]]},{c:"بخور",n:"بخور عود الصندل",d:"بخور هرمي فاخر برائحة عود الصندل — 48 جرام",img:"3-inc-sandal.jpg",fit:1,s:[["48 جرام",195]]},{c:"بخور",n:"بخور 12 قمع + ستاند",d:"12 قمع بخور مع ستاند",img:"4-inc-12cones.jpg",fit:1,s:[["12 قمع + ستاند",195]]},
 {c:"مسك",n:"مسك بودر",d:"مزيج بين المسك الأبيض واللمسات البودرية الناعمة لإحساس رائع بالنضافة والانتعاش",img:"1-musk-powder.jpg",s:MUSK},
 {c:"مسك",n:"مسك عسل",d:"مزيج حلو من الفانيليا والعسل والمسك مع لمسة من الزهور",img:"1-musk-honey2.jpg",s:MUSK},
@@ -243,12 +253,14 @@ const P=[
 {c:"باندل",n:"Strawberry Velvet",d:"بادي لوشن 125 مل + بادي سبلاش 125 مل",img:"8-45-bundle-strawberry.jpg",s:[["لوشن + اسبلاش (125 مل)",240,270]]},
 {c:"باندل",n:"تراب الدهب",d:"بادي لوشن 125 مل + بادي سبلاش 125 مل",img:"10-46-bundle-turab.jpg",s:[["لوشن + اسبلاش (125 مل)",240,270]]},
 {c:"باندل",n:"Just Pink",d:"بادي لوشن 125 مل + بادي سبلاش 125 مل",img:"11-47-bundle-justpink.jpg",s:[["لوشن + اسبلاش (125 مل)",240,270]]},
-{c:"معطرات الجو",n:"لوليتا (Lolita)",d:"معطر جو فاكهي شوجري — تفاح حلوى وكريمة مخفوقة وفانيليا.",img:"lolita.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]},
-{c:"معطرات الجو",n:"عود شيخة (Oud Sheikha)",d:"معطر شرقي دافي — عود وزهور ومسك وأخشاب، بديل للبخور.",img:"oud-sheikha.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]},
-{c:"معطرات الجو",n:"بلو جاردن (Blue Jordin)",d:"ريحة نضافة داوني — للجو والمفروشات والتواليت والهدوم.",img:"blue-jordin.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]},
-{c:"معطرات الجو",n:"كاندي (Candy)",d:"شوجري فاكهي — غزل بنات وكراميل وفانيليا مع فواكه.",img:"candy.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]},
-{c:"معطرات الجو",n:"ماجيك (Magic)",d:"عطر نسائي زهري فاكهي منعش وفواح.",img:"magic.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]},
-{c:"معطرات الجو",n:"مارشميلو (Marshmallow)",d:"بودري ناعم وفريش — زهور وفانيليا ومسك ولوز.",img:"marshmallow.svg",s:[["550 مل",null],["250 مل",null],["120 مل",null]]}
+{c:"معطرات الجو",n:"خمره (Khamrah)",d:"عطر بطابع السكري التابلي الدافئ مع التمر والفانيليا والقرفة وخشب العنبر وحلوى اللوز",img:"1-khamrah.jpg",s:[["125 مل",55],["250 مل",95],["550 مل",185]]},
+{c:"معطرات الجو",n:"فرتا (Frutta)",d:"معطر حلو، فاكهي، ومنعش بطابع شبابي، مناسب للنهار والأجواء الصيفية أو الاستخدام اليومي.",img:"2-frutta.jpg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
+{c:"معطرات الجو",n:"لوليتا (Lolita)",d:"معطر جو فاكهي شوجري — تفاح حلوى وكريمة مخفوقة وفانيليا.",img:"lolita.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
+{c:"معطرات الجو",n:"عود شيخة (Oud Sheikha)",d:"معطر شرقي دافي — عود وزهور ومسك وأخشاب، بديل للبخور.",img:"oud-sheikha.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
+{c:"معطرات الجو",n:"بلو جاردن (Blue Jordin)",d:"ريحة نضافة داوني — للجو والمفروشات والتواليت والهدوم.",img:"blue-jordin.svg",s:[["125 مل",35],["250 مل",60],["550 مل",110]]},
+{c:"معطرات الجو",n:"كاندي (Candy)",d:"شوجري فاكهي — غزل بنات وكراميل وفانيليا مع فواكه.",img:"candy.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
+{c:"معطرات الجو",n:"ماجيك (Magic)",d:"عطر نسائي زهري فاكهي منعش وفواح.",img:"magic.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]},
+{c:"معطرات الجو",n:"مارشميلو (Marshmallow)",d:"بودري ناعم وفريش — زهور وفانيليا ومسك ولوز.",img:"marshmallow.svg",s:[["125 مل",45],["250 مل",80],["550 مل",140]]}
 ];
 // ================================================
 let cat="",cart=JSON.parse(localStorage.getItem("smello_cart")||"[]");
@@ -258,7 +270,7 @@ let direct=false;
 function go(c){cat=c;$("q").value="";render();window.scrollTo(0,0);
 {const ix=P.map((p,i)=>i).filter(i=>P[i].c==c);if(ix.length==1){direct=true;openProd(ix[0])}}}
 function nrm(s){return (s||"").toString().toLowerCase().replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064a").replace(/\u0629/g,"\u0647").replace(/[\u064b-\u0652\u0640]/g,"").replace(/\s+/g," ").trim()}
-function render(){const q=nrm($("q").value);let h="";
+function render(){const q=nrm($("q").value);let h="";$("rev").style.display=(!cat&&!q)?"block":"none";
 $("backwrap").innerHTML=(cat||q)?`<button class="back" onclick="go('')">→ كل الأقسام</button>`:"";
 if(!cat&&!q){$("list").innerHTML=`<div class="tiles">`+CATS.map(c=>`<button class="tile${CATIMG[c]?" hasimg":""}${SOON.includes(c)?" soon":""}" onclick="go('${c}')">${CATIMG[c]?`<span class="tp" style="background-image:url('${CATIMG[c]}')"></span>`:""}<span class="ic">${ICON[c]}</span>${c}${SOON.includes(c)&&CATIMG[c]?"":`<small>${SOON.includes(c)?"قريباً":P.filter(p=>p.c==c).length+" منتج"}</small>`}</button>`).join("")+`</div>`;return}
 for(const c of CATS){if(cat&&cat!=c&&!q)continue;
