@@ -190,6 +190,8 @@ h2{color:#7b2d8e!important}h2 small{color:#b06fc0!important}
 .rq p{margin:16px 0 12px;font-size:14.5px;line-height:1.9;color:#4a1f52;font-weight:600}
 .rq small{display:block;font-size:11.5px;color:#a05cb0;font-weight:700}
 .rq small::before{content:"\2605\2605\2605\2605\2605 ";color:#c9a24a;letter-spacing:2px}
+.en{display:inline-block;unicode-bidi:isolate;direction:ltr;font-size:.92em;letter-spacing:.2px}
+.pcard .pn .en{font-weight:500;color:#8a5f94}
 </style><style>
 /* ---- review fixes ---- */
 .bar{padding:10px 8px 12px!important;box-shadow:0 8px 18px #3f14501f!important;border-bottom:1px solid #f0dff0!important}
@@ -280,16 +282,17 @@ if(q&&!P.some(p=>p.c==c&&nrm(p.n+" "+p.d+" "+p.c).includes(q)))continue;
 const it=P.map((p,i)=>[p,i]).filter(([p])=>p.c==c&&(!q||nrm(p.n+" "+p.d+" "+p.c).includes(q)));
 h+=`<h2>${c}<small>${ICON[c]}</small></h2>`;
 if(!it.length){h+=`<div class="empty"><span class="es">✦</span><b>قريباً</b><span class="ex">هنضيف المنتجات هنا قريب إن شاء الله</span></div>`;continue}
-h+=`<div class="pgrid">`+it.map(([p,i])=>`<button class="pcard" onclick="openProd(${i})"><span class="ph${p.fit?" wide":""}">${p.img?`<img src="${p.img}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('ok')" alt="">`:ICON[c]}</span><span class="pn">${p.n}</span></button>`).join("")+`</div>`}
+h+=`<div class="pgrid">`+it.map(([p,i])=>`<button class="pcard" onclick="openProd(${i})"><span class="ph${p.fit?" wide":""}">${p.img?`<img src="${p.img}" loading="lazy" decoding="async" onload="this.parentElement.classList.add('ok')" alt="">`:ICON[c]}</span><span class="pn">${dn(p.n)}</span></button>`).join("")+`</div>`}
 if(q&&!h)h=`<div class="empty"><span class="es">✦</span><b>مفيش نتائج</b><span class="ex">جرب كلمة تانية</span></div>`;
 $("list").innerHTML=h}
+function dn(n){const m=String(n).match(/^(.*?)\s*\(([^()]*)\)\s*$/);const e=s=>`<span class="en" dir="ltr">${s}</span>`;return m?`${m[1]}<br>${e(m[2])}`:(/^[\x00-\x7F\s]+$/.test(n)?e(n):n)}
 let selV=0;
 let curP=null;
 function pickV(btn,vi){selV=vi;const im=document.querySelector(".ppimg");if(im&&curP&&curP.vimg)im.src=curP.vimg[vi];for(const b of btn.parentElement.children)b.classList.remove("on");btn.classList.add("on")}
 function openProd(i){const p=P[i];selV=0;qtySel=1;curP=p;
 $("ppanel").innerHTML=`<button class="close" onclick="closeProd()">✕</button>`+
 `<div class="ppwrap">`+(p.img?`<img class="ppimg${p.fit?" fit":""}" src="${p.img}" alt="">`:`<div class="pph">${ICON[p.c]}</div>`)+`</div>`+
-`<div class="ppbody"><div class="ppname">${p.n}</div>${p.d?`<div class="ppdesc">${p.d}</div>`:""}
+`<div class="ppbody"><div class="ppname">${dn(p.n)}</div>${p.d?`<div class="ppdesc">${p.d}</div>`:""}
 ${p.v?`<div class="vlabel">${p.vl||"الرائحة"}:</div><div class="vchips">${p.v.map((v,vi)=>`<button class="vchip${vi==0?" on":""}" onclick="pickV(this,${vi})">${v}</button>`).join("")}</div>`:""}
 <div class="qrow"><span class="ql">الكمية</span><div class="qb"><button onclick="qStep(-1)">−</button><span id="qv">1</span><button onclick="qStep(1)">+</button></div></div>
 <div class="sizes">${p.s.map((x,j)=>x[1]==null?`<div class="sz wait"><span>${x[0]}</span><b>السعر قريباً</b></div>`:`<button class="sz" onclick="add(${i},${j},this)"><span>${x[0]}</span><b>${x[1]} ج${x[2]?` <s class="old">${x[2]} ج</s>`:""}</b><em>+ أضف للسلة</em></button>`).join("")}</div></div>`;
@@ -312,7 +315,7 @@ const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").r
 function cartUI(){const v=id=>($(id)||{}).value||"";
 const a={nm:v("nm"),ph:v("ph"),gv:v("gv"),ds:v("ds"),st:v("st"),lm:v("lm"),nt:v("nt")};
 $("panel").innerHTML=`<button class="close" onclick="closeCart()">✕</button><h2 style="margin:0 0 6px;text-align:right">🛒 طلبك</h2>`+
-cart.map(x=>`<div class="row"><div>${x.n}<br><small style="color:#888">${x.s} · ${x.p} ج</small></div><div class="qty"><button onclick="ch('${x.k}',-1)">−</button><span>${x.q}</span><button onclick="ch('${x.k}',1)">+</button></div></div>`).join("")+
+cart.map(x=>`<div class="row"><div>${dn(x.n)}<br><small style="color:#888">${x.s} · ${x.p} ج</small></div><div class="qty"><button onclick="ch('${x.k}',-1)">−</button><span>${x.q}</span><button onclick="ch('${x.k}',1)">+</button></div></div>`).join("")+
 `<div class="tot"><span>الإجمالي (بدون الشحن)</span><span>${tot()} ج</span></div>
 <input class="f" id="nm" placeholder="الاسم" value="${esc(a.nm)}"><input class="f" id="ph" type="tel" placeholder="رقم الموبايل" value="${esc(a.ph)}">
 <div class="flab">عنوان التوصيل</div>
